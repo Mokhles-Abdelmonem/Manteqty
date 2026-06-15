@@ -1,0 +1,207 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    /* ===== MAIN CONTAINER ===== */
+    .container {
+        max-width: 1100px;
+        margin: auto;
+        padding: 30px;
+    }
+
+    /* ===== MAIN PRODUCT CARD ===== */
+    .product-box {
+        display: flex;
+        gap: 30px;
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        flex-wrap: wrap;
+    }
+
+    .product-box img {
+        width: 420px;
+        max-width: 100%;
+        border-radius: 12px;
+        object-fit: cover;
+    }
+
+    .product-info h1 {
+        margin-bottom: 10px;
+    }
+
+    .price {
+        color: green;
+        font-size: 22px;
+        font-weight: bold;
+        margin: 10px 0;
+    }
+
+    .btn {
+        padding: 12px 25px;
+        background: black;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .btn:hover {
+        background: #333;
+    }
+    /* ===== EDIT & DELETE BUTTONS ===== */
+.action-buttons {
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+}
+
+/* Common style */
+    .edit-btn,
+    .delete-btn {
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    transition: 0.3s;
+    }
+
+/* Edit button */
+    .edit-btn {
+        background: #007bff;
+    }
+
+    .edit-btn:hover {
+        background: #0056b3;
+    }
+
+/* Delete button */
+    .delete-btn {
+        background: #dc3545;
+    }
+
+    .delete-btn:hover {
+    background: #b02a37;
+    }
+    /* ===== RELATED SECTION ===== */
+    .related-title {
+        margin-top: 50px;
+        font-size: 22px;
+    }
+
+    .related-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 15px;
+        margin-top: 20px;
+    }
+
+    /* SMALL SQUARE PRODUCT BOX */
+    .related-card {
+        background: white;
+        border-radius: 12px;
+        padding: 10px;
+        text-align: center;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        transition: 0.3s;
+    }
+
+    .related-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .related-card img {
+        width: 100%;
+        height: 120px;
+        object-fit: cover;
+        border-radius: 10px;
+    }
+
+    .related-card h4 {
+        margin: 8px 0 5px;
+        font-size: 14px;
+    }
+
+    .related-price {
+        color: green;
+        font-weight: bold;
+        font-size: 14px;
+    }
+</style>
+
+<div class="container">
+
+    <!-- ================= MAIN PRODUCT ================= -->
+    <div class="product-box">
+
+        <div>
+            <img src="{{ service.image.url }}" alt="{{ service.name }}">
+        </div>
+
+        <div class="product-info">
+            <h1>{{ service.name }}</h1>
+            <p style="color: gray;">{{ service.category }}</p>
+
+            <div class="price">
+                {{ service.price }} EGP
+            </div>
+
+            <p>{{ service.description }}</p>
+
+            <!-- Add to cart button -->
+<button class="btn">Add to Cart</button>
+
+<!-- Action buttons for service management -->
+<div class="action-buttons">
+
+    <!-- Edit Service Link -->
+    <a href="{% url 'edit_service' service.id %}" class="edit-btn">
+        Edit Service
+    </a>
+
+    <!-- Delete Service Link -->
+    <a href="{% url 'delete_service' service.id %}" class="delete-btn">
+        Delete Service
+    </a>
+
+    {% if request.user != service.seller %}
+        <a href="{% url 'conversation:start' service.id %}">
+            Contact Seller
+        </a>
+    {% endif %}
+
+</div>
+        </div>
+
+    </div>
+
+    <!-- ================= RELATED PRODUCTS ================= -->
+    <h2 class="related-title">Related Products</h2>
+
+    <div class="related-grid">
+
+        {% for item in related_services %}
+        <div class="related-card">
+
+            <a href="{% url 'show_detail' item.id %}">
+                <img src="{{ item.image.url }}" alt="{{ item.name }}">
+            </a>
+
+            <h4>{{ item.name }}</h4>
+            <div class="related-price">{{ item.price }} EGP</div>
+
+        </div>
+        {% empty %}
+            <p>No related products found.</p>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

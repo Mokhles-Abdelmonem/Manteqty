@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Inbox</h1>
+
+{% for conversation in conversations %}
+    <div>
+        <a href="{% url 'conversation:detail' conversation.id %}">
+            {{ conversation.service.name }}
+        </a>
+
+        <small>
+            {{ conversation.created_at }}
+        </small>
+    </div>
+
+    <hr>
+{% empty %}
+    <p>No conversations yet.</p>
+{% endfor %}
+
+{% endblock %}

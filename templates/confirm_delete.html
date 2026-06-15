@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="delete-container">
+    <h2>Delete Service</h2>
+
+    <p>
+        Are you sure you want to delete
+        <strong>{{ service.name }}</strong>?
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <button type="submit" class="delete-btn">
+            Yes, Delete
+        </button>
+
+        <a href="{% url 'show_detail' service.id %}" class="cancel-btn">
+            Cancel
+        </a>
+    </form>
+</div>
+
+{% endblock %}

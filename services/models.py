@@ -1,9 +1,30 @@
 from django.db import models
+from account.models import User
+
+class Category(models.Model):
+    name = models.CharField(max_length=200)
 
 
+    def __str__(self):
+        return self.name
+    
+    class Meta:
+        verbose_name_plural = 'categories'
 
 
+class Service(models.Model):
+    seller = models.ForeignKey(User,on_delete=models.CASCADE,related_name='services')
+    category = models.ForeignKey(Category, related_name='services', on_delete=models.CASCADE)
+    name = models.CharField(max_length=200)
+    price = models.FloatField()
+    image = models.ImageField(upload_to='photos/%y/%m/%d')
+    description = models.TextField(null=True, blank=True)
 
+    def __str__(self):
+        return self.name
+    
+    class Meta:
+        verbose_name_plural = 'services'
 
 
 

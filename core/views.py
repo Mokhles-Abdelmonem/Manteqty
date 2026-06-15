@@ -1,3 +1,7 @@
 from django.shortcuts import render
+from services.models import Service, Category
 
-# Create your views here.
+
+def home(request):
+    services = Service.objects.all()
+    return render(request, 'home.html', {'services':services})
